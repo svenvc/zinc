@@ -7,5 +7,5 @@ contentLength
 		ifFalse: [
 			value asSet size = 1
 				ifTrue: [ value := value first ]
-				ifFalse: [ self error: 'Multiple, different Content-Length headers are not allowed' ] ].
-	^ Integer readFrom: value ifFail: [ self error: 'Illegal HTTP Content Length' ]
+				ifFalse: [ ZnParseError signal: 'Multiple, different Content-Length headers are not allowed' ] ].
+	^ Integer readFrom: value ifFail: [ ZnParseError signal: 'Illegal HTTP Content Length' ]
