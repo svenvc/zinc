@@ -1,4 +1,4 @@
-operations
+*Zinc-HTTP-Graphics
 getPng: urlObject
 	"self getPng: 'http://pharo.org/files/pharo.png'."
 	"(self getPng: 'http://chart.googleapis.com/chart?cht=tx&chl=',

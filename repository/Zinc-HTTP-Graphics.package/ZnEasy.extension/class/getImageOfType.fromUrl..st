@@ -1,4 +1,4 @@
-private
+*Zinc-HTTP-Graphics
 getImageOfType: mimeType fromUrl: urlObject
 	| client |
 	(client := self client)
@@ -8,4 +8,4 @@ getImageOfType: mimeType fromUrl: urlObject
 		enforceAcceptContentType: true;
 		get.
 	"ImageReadWriter does automatic type detection"
-	^ (self environment at: #ImageReadWriter) formFromStream: client entity readStream
+	^ ImageReadWriter formFromStream: client entity readStream

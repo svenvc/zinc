@@ -1,4 +1,4 @@
-baseline
+baselines
 baseline: spec
 	<baseline>
 	spec for: #common do: [ 	
@@ -15,6 +15,9 @@ baseline: spec
 			package: 'Zinc-HTTP' with: [ spec requires: #('Zinc-Character-Encoding-Core' 'Zinc-Resource-Meta-Core') ];
 			package: 'Zinc-HTTP-UnixSocket' with: [ spec requires: #('Zinc-HTTP') ];
 			package: 'Zinc-HTTP-Examples' with: [ spec requires: #('Zinc-HTTP') ];
+			"ImageReadWriter comes from Display, part of every Pharo image"
+			package: 'Zinc-HTTP-Graphics' with: [ spec requires: #('Zinc-HTTP') ];
+			package: 'Zinc-HTTP-Graphics-Tests' with: [ spec requires: #('Zinc-HTTP-Graphics') ];
 			package: 'Zinc-Tests' with: [ spec requires: 'Zinc-HTTP' ];
 			package: 'Zinc-Zodiac-Core' with: [ spec requires: #('Zinc-HTTP' 'ZodiacCore') ];
 			package: 'Zinc-Zodiac-Tests' with: [ spec requires:  #('Zinc-Zodiac-Core') ].
