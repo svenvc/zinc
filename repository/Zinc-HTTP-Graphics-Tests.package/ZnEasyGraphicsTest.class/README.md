@@ -1,0 +1,1 @@
+I test the ZnEasy helpers that download an image and decode it into a Form.

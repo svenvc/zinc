@@ -1,4 +1,4 @@
-operations
+*Zinc-HTTP-Graphics
 getGif: urlObject
 	"self getGif: 'http://zn.stfx.eu/zn/Hot-Air-Balloon.gif'."
 
