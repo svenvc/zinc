@@ -6,13 +6,13 @@ testRequestResponse
 	query := 'Smalltalk'.
 	numberOfRetriesRemaining := self class numberOfRetries.
 	completed := false.
+	request := response := nil.
 	[ numberOfRetriesRemaining > 0 ] whileTrue: [
 		[
-			stream := ZdcSecureSocketStream openConnectionToHostNamed: 'duckduckgo.com' port: 443.
+			stream := ZdcSecureSocketStream openConnectionToHostNamed: self duckDuckGo port: 443.
 			stream timeout: self class timeout.
-			request := nil.
 			response := [
-				request := ZnRequest get: 'https://duckduckgo.com?q=', query.
+				request := ZnRequest get: (ZnUrl new scheme: #https; host: self duckDuckGo; queryAt: 'q' put: query).
 				stream connect.
 				request writeOn: stream.
 				stream flush.
@@ -24,7 +24,7 @@ testRequestResponse
 					completed := exception.
 					self class retryDelay seconds wait.
 					numberOfRetriesRemaining := numberOfRetriesRemaining - 1 ] ].
-	self assert: completed equals: true.
+	self assert: completed.
 	self assert: response isSuccess.
 	self assert: (response contents includesSubstring: 'Duck').   
 	self assert: (response contents includesSubstring: query).

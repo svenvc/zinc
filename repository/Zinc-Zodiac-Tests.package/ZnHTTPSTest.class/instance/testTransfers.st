@@ -8,7 +8,7 @@ testTransfers
 		size := 1024 * each + each.
 		(client := self httpClient)
 			https;
-			host: 's3-eu-west-1.amazonaws.com';
+			host: self s3EuWest1AmazonAws;
 			addPath: 'public-stfx-eu';
 			addPath: ('test-{1}.txt' format: { size });
 			get;

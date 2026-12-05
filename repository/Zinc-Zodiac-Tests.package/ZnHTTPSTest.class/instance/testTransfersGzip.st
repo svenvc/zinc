@@ -6,7 +6,7 @@ testTransfersGzip
 	self isNativeSSLPluginPresent ifFalse: [ ^ self ].
 	(client := self httpClient)
 		https;
-		host: 'stfx.eu';
+		host: self stfx;
 		setAcceptEncodingGzip.
 	(Integer primesUpTo: 100) do: [ :each | | size |
 		size := 1024 * each + each.

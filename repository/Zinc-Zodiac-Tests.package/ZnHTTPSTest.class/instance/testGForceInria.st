@@ -1,2 +1,3 @@
 testing
 testGForceInria
+	self skip

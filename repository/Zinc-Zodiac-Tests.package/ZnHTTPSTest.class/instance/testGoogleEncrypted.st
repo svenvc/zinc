@@ -8,7 +8,11 @@ testGoogleEncrypted
 	client
 		retryDelay: 1;
 		numberOfRetries: 3;
-		get: 'https://encrypted.google.com/search?q=Smalltalk'.
+		https;
+		host: self encryptedGoogle;
+		addPath: 'search';
+		queryAt: 'q' put: 'Smalltalk';
+		get.
 	
 	[ 
 		self 

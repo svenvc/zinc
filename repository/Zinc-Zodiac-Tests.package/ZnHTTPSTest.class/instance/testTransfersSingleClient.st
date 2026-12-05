@@ -5,7 +5,7 @@ testTransfersSingleClient
 	self isNativeSSLPluginPresent ifFalse: [ ^ self ].
 	(client := self httpClient)
 		https;
-		host: 's3-eu-west-1.amazonaws.com'.
+		host: self s3EuWest1AmazonAws.
 	(Integer primesUpTo: 100) do: [ :each | | size |
 		size := 1024 * each + each.
 		client
