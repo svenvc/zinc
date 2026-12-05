@@ -1,0 +1,3 @@
+testing
+testInriaGitlab
+	self skip
