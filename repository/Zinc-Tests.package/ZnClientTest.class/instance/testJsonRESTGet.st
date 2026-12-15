@@ -11,5 +11,5 @@ testJsonRESTGet
 			forJsonREST;
 			get: server localUrl.
 		self assert: client isSuccess.
-		self assert: (client contents at: #name) equals: 'pi'.
+		self assert: (client contents at: 'name') equals: 'pi'.
 		client close ]
