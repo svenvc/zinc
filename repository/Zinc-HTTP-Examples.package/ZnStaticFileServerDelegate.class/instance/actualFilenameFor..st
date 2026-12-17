@@ -1,8 +1,10 @@
 private
 actualFilenameFor: uri
-	| subElements subDir entry |
-	(uri isEmpty and: [ self prefix isEmpty ]) ifTrue: [ ^ self indexFileIn: self directory ].
-	(self prefix isEmpty or: [ uri isEmpty not and: [ uri pathSegments beginsWith: self prefix ] ]) ifFalse: [ ^ nil ].
+	| subElements subDir entry reference |
+	(uri isEmpty and: [ self prefix isEmpty ]) 
+		ifTrue: [ ^ self indexFileIn: self directory ].
+	(self prefix isEmpty or: [ uri isEmpty not and: [ uri pathSegments beginsWith: self prefix ] ]) 
+		ifFalse: [ ^ nil ].
 	subElements := (uri pathSegments allButFirst: self prefix size) reject: [ :each | each = $/ ].
 	subDir := (subElements ifNotEmpty: #allButLast ifEmpty: [ #() ]) 
 		inject: self directory 
@@ -10,12 +12,15 @@ actualFilenameFor: uri
 			(file := parent / sub) exists
 				ifTrue: [ file ]
 				ifFalse: [ ^ nil ] ]. 
-	subElements isEmpty
-		ifTrue: [ entry := subDir entry ]
+	entry := subElements isEmpty
+		ifTrue: [ subDir entry ]
 		ifFalse: [ | file |
 			 (file := subDir / subElements last) exists
-				ifTrue: [ entry := file entry ]
+				ifTrue: [ file entry ]
 				ifFalse: [ ^ nil ] ].
-	^ entry isDirectory
-		ifTrue: [ self indexFileIn: entry reference ]
-		ifFalse: [ entry reference fullName ]
+	reference := entry reference canonicalize.
+	(reference = self directory asAbsolute or: [ self directory asAbsolute containsReference: reference ]) 
+		ifFalse: [ ^ nil ].
+	^ reference isDirectory
+		ifTrue: [ self indexFileIn: reference ]
+		ifFalse: [ reference fullName ]
