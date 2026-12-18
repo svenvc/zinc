@@ -7,7 +7,6 @@
 	"classvars" : [ ],
 	"instvars" : [
 		"discoveryDocument",
-		"authenticationState",
 		"extraAuthenticationParameters"
 	],
 	"name" : "ZnOpenIDConnectSession",

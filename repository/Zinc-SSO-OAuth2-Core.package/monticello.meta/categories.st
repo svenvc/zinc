@@ -1,1 +1,1 @@
-SystemOrganization addCategory: #'Zinc-SSO-OAuth2-Core'!
+self packageOrganizer ensurePackage: #'Zinc-SSO-OAuth2-Core' withTags: #()!

@@ -1,4 +1,4 @@
 accessing
 authenticationState
 
-	^authenticationState
+	^ authenticationState

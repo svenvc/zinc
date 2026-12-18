@@ -1,4 +1,4 @@
 accessing
 authorizationEndpoint
 
-	^discoveryDocument authorizationEndpoint
+	^ discoveryDocument authorizationEndpoint

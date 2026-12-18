@@ -1,3 +1,3 @@
 public
 authenticationUrl
-	^ self authenticationUrlWithState: 'no-op'
+	^ self authenticationUrlWithState: self newAuthenticationState 

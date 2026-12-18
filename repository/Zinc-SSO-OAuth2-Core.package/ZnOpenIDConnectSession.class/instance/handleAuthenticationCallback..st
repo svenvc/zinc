@@ -3,9 +3,9 @@ handleAuthenticationCallback: aParameterDictionary
 
 	| code tokenRequest tokenResponse tokenData |
 
-	code := aParameterDictionary at: 'code' ifAbsent: [ ^nil ].
-	self authenticationState notNil
-		ifTrue: [ self validateAuthenticationState: (aParameterDictionary at: 'state') ].
+	self validateAuthenticationState: (aParameterDictionary at: 'state').
+
+	code := aParameterDictionary at: 'code' ifAbsent: [ ^ nil ].
 
 	tokenRequest  := (ZnRequest post: (ZnUrl fromString: self tokenEndpoint))
 		entity: (ZnApplicationFormUrlEncodedEntity new

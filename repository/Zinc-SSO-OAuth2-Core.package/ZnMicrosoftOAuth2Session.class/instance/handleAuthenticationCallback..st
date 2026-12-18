@@ -3,9 +3,11 @@ handleAuthenticationCallback: aParameterDictionary
 
 	| code tokenRequest tokenResponse tokenData |
 	
+	self validateAuthenticationState: (aParameterDictionary at: 'state').
+
 	code := aParameterDictionary at: 'code' ifAbsent: [ ^nil ].
 
-	tokenRequest  := (ZnRequest post: (ZnUrl fromString: 'https://login.live.com/oauth20_token.srf'))
+	tokenRequest  := (ZnRequest post: self tokenEndpoint)
 		entity: (ZnApplicationFormUrlEncodedEntity new
 			at: 'code' put: code ;
 			at: 'client_id' put: self consumerData key ;

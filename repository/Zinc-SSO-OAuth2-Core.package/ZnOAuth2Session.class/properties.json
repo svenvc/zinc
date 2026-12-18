@@ -14,7 +14,8 @@
 		"refreshToken",
 		"expiresOn",
 		"authorizationEndpoint",
-		"tokenEndpoint"
+		"tokenEndpoint",
+		"authenticationState"
 	],
 	"name" : "ZnOAuth2Session",
 	"type" : "normal"
