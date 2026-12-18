@@ -11,4 +11,6 @@ someNonBinaryMimeTypes
 		'application/SGML'
 		'model/x3d+xml'
 		'application/csv'
-		'application/x-ndjson')
+		'application/x-ndjson'
+		'application/x-www-form-urlencoded'
+		'application/x-www-form-urlencoded;charset=utf-8')
