@@ -1,14 +1,13 @@
 {
-	"category" : "Zinc-SSO-OpenID-Core",
-	"classinstvars" : [
-		 ],
-	"classvars" : [
-		 ],
 	"commentStamp" : "",
-	"instvars" : [
-		"properties" ],
-	"name" : "ZnSSOMessage",
-	"pools" : [
-		 ],
 	"super" : "Object",
-	"type" : "normal" }
+	"category" : "Zinc-SSO-OpenID-Core",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
+	"instvars" : [
+		"properties"
+	],
+	"name" : "ZnSSOMessage",
+	"type" : "normal"
+}

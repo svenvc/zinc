@@ -1,14 +1,11 @@
 {
-	"category" : "Zinc-SSO-OpenID-Core",
-	"classinstvars" : [
-		 ],
-	"classvars" : [
-		 ],
 	"commentStamp" : "<historical>",
-	"instvars" : [
-		 ],
-	"name" : "ZnOpenIDNonceInvalidError",
-	"pools" : [
-		 ],
 	"super" : "ZnOpenIDResponseVerificationError",
-	"type" : "normal" }
+	"category" : "Zinc-SSO-OpenID-Core",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
+	"instvars" : [ ],
+	"name" : "ZnOpenIDNonceInvalidError",
+	"type" : "normal"
+}

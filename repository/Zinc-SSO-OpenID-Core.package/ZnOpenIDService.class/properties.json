@@ -1,18 +1,17 @@
 {
-	"category" : "Zinc-SSO-OpenID-Core",
-	"classinstvars" : [
-		 ],
-	"classvars" : [
-		 ],
 	"commentStamp" : "jvds 3/26/2010 14:31",
+	"super" : "Object",
+	"category" : "Zinc-SSO-OpenID-Core",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
 	"instvars" : [
 		"provider",
 		"endpoint",
 		"associationResponse",
 		"associationExpireTime",
-		"realm" ],
+		"realm"
+	],
 	"name" : "ZnOpenIDService",
-	"pools" : [
-		 ],
-	"super" : "Object",
-	"type" : "normal" }
+	"type" : "normal"
+}

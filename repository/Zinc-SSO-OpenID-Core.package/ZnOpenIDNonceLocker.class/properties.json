@@ -1,15 +1,16 @@
 {
-	"category" : "Zinc-SSO-OpenID-Core",
-	"classinstvars" : [
-		 ],
-	"classvars" : [
-		"AcceptedTimeFrame" ],
 	"commentStamp" : "<historical>",
+	"super" : "Object",
+	"category" : "Zinc-SSO-OpenID-Core",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [
+		"AcceptedTimeFrame"
+	],
 	"instvars" : [
 		"nonces",
-		"lastRemovalRun" ],
+		"lastRemovalRun"
+	],
 	"name" : "ZnOpenIDNonceLocker",
-	"pools" : [
-		 ],
-	"super" : "Object",
-	"type" : "normal" }
+	"type" : "normal"
+}

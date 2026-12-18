@@ -1,14 +1,13 @@
 {
-	"category" : "Zinc-SSO-OpenID-Core",
-	"classinstvars" : [
-		 ],
-	"classvars" : [
-		 ],
 	"commentStamp" : "<historical>",
-	"instvars" : [
-		"domain" ],
-	"name" : "ZnGoogleAppsOpenIDProvider",
-	"pools" : [
-		 ],
 	"super" : "ZnOpenIDProvider",
-	"type" : "normal" }
+	"category" : "Zinc-SSO-OpenID-Core",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
+	"instvars" : [
+		"domain"
+	],
+	"name" : "ZnGoogleAppsOpenIDProvider",
+	"type" : "normal"
+}
