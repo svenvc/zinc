@@ -6,6 +6,10 @@ I am ZnSSOServerDelegate, an example/test using SSO.
 			key: '538399976180189'
 			secret: '***************'
 			redirectUrl: 'http://localhost:8100/sso-facebook-callback');
+		githubData: (ZnOAuth2ConsumerData 
+			key: 'd88819526b98335195a9'
+			secret: '***************'
+			redirectUrl: 'http://localhost:8100/sso-github-callback');
 		googleData: (ZnOAuth2ConsumerData 
 			key: '81499955779.apps.googleusercontent.com'
 			secret: '***************'

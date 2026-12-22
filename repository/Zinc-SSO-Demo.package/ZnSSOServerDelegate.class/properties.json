@@ -1,10 +1,10 @@
 {
+	"commentStamp" : "Anonymous 12/21/2026 19:45",
+	"super" : "ZnDefaultServerDelegate",
 	"category" : "Zinc-SSO-Demo",
-	"classinstvars" : [
-		 ],
-	"classvars" : [
-		 ],
-	"commentStamp" : "<historical>",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
 	"instvars" : [
 		"facebookData",
 		"googleData",
@@ -12,9 +12,9 @@
 		"twitterData",
 		"dropboxData",
 		"googleOpenIDService",
-		"yahooOpenIDService" ],
+		"yahooOpenIDService",
+		"githubData"
+	],
 	"name" : "ZnSSOServerDelegate",
-	"pools" : [
-		 ],
-	"super" : "ZnDefaultServerDelegate",
-	"type" : "normal" }
+	"type" : "normal"
+}

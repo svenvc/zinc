@@ -1,1 +1,1 @@
-SystemOrganization addCategory: #'Zinc-SSO-Demo'!
+self packageOrganizer ensurePackage: #'Zinc-SSO-Demo' withTags: #()!

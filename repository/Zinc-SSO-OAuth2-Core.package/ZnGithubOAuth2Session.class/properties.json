@@ -1,0 +1,11 @@
+{
+	"commentStamp" : "",
+	"super" : "ZnOAuth2Session",
+	"category" : "Zinc-SSO-OAuth2-Core",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
+	"instvars" : [ ],
+	"name" : "ZnGithubOAuth2Session",
+	"type" : "normal"
+}
