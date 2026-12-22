@@ -1,9 +1,9 @@
 public
-handleAuthenticationCallback: aParameterDictionary 
-	"Handle an Authorization Response code by issuing an Access Token Request.
+handleAuthenticationCallback: aParameterDictionary
 	
-	See for details: https://tools.ietf.org/html/rfc6749#section-4.1.3"
 	| code tokenRequest client tokenResponse |
+	
+	self validateAuthenticationState: (aParameterDictionary at: 'state').
 	
 	code := aParameterDictionary at: 'code' ifAbsent: [ ^ nil ].
 
