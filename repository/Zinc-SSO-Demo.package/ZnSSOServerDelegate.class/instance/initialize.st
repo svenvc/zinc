@@ -22,5 +22,8 @@ initialize
 		at: 'sso-dropbox-callback' put: #ssoDropboxCallback: ;
 		at: 'sso-dropbox-data' put: #ssoDropboxData: ;
 		at: 'sso-openid' put: #ssoOpenID: ;
-		at: 'sso-openid-callback' put: #ssoOpenIDCallback: 
+		at: 'sso-openid-callback' put: #ssoOpenIDCallback:  ;
+		at: 'sso-github' put: #ssoGithub: ;
+		at: 'sso-github-callback' put: #ssoGithubCallback: ;
+		at: 'sso-github-data' put: #ssoGithubData: 
 
