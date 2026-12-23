@@ -1,8 +1,6 @@
 *Zinc-HTTP-Graphics
 getPng: urlObject
 	"self getPng: 'http://pharo.org/files/pharo.png'."
-	"(self getPng: 'http://chart.googleapis.com/chart?cht=tx&chl=',
-		'a^2+b^2=c^2' urlEncoded) asMorph openInHand."
 
 	^ self
 		getImageOfType: ZnMimeType imagePng
