@@ -1,3 +1,3 @@
 testing
 hasContentLength
-	^ self headers hasContentLength and: [ self headers contentLength > 0 ]
+	^ self headers hasContentLength and: [ self headers contentLength > 0 and: [ self isChunked not ] ]
