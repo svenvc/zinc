@@ -7,5 +7,4 @@ readResponse
 			ifFalse: [
 				self streaming
 					ifTrue: [ ZnResponse readStreamingFrom: connection ]
-					ifFalse: [ self reader value: connection ] ] ].
-	lastUsed := Time totalSeconds
+					ifFalse: [ self reader value: connection ] ] ]
