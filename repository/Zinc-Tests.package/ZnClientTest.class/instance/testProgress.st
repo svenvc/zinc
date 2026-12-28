@@ -1,4 +1,4 @@
-testing - external
+testing
 testProgress
 	"[ :bar |
 		bar title: 'Downloading Sources...'.
@@ -12,10 +12,11 @@ testProgress
 				progress isEmpty ifFalse: [ bar current: progress percentage ].
 				progress resume ] ] asJob run."
 
-	self
-		should: [
-			self httpClient
-				beOneShot;
-				signalProgress: true;
-				get: self smallHtmlUrl ]
-		raise: HTTPProgress
+	self withServerDo: [ :server |
+		self
+			should: [
+				self httpClient
+					beOneShot;
+					signalProgress: true;
+					get: server localUrl / #small ]
+			raise: HTTPProgress ]

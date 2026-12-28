@@ -1,11 +1,12 @@
-testing - external
+testing
 testGetSmallHTMLOneShot
-	| client |
-	(client := self httpClient)
-		beOneShot;
-		url: self smallHtmlUrl;
-		get.
-	self assert: client isSuccess.
-	self assert: client response contentType equals: ZnMimeType textHtml.
-	self assert: (client contents includesSubstring: 'Small').
-	self deny: client isConnected
+	self withServerDo: [ :server |
+		| client |
+		(client := self httpClient)
+			beOneShot;
+			url: server localUrl / #small;
+			get.
+		self assert: client isSuccess.
+		self assert: client response contentType equals: ZnMimeType textHtml.
+		self assert: (client contents includesSubstring: 'Small').
+		self deny: client isConnected ]

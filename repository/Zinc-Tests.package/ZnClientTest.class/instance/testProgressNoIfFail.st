@@ -1,10 +1,11 @@
-testing - external
+testing
 testProgressNoIfFail
-	self
-		should: [
-			self httpClient
-				beOneShot;
-				signalProgress: true;
-				ifFail: [ self fail ];
-				get: self smallHtmlUrl ]
-		raise: HTTPProgress
+	self withServerDo: [ :server |
+		self
+			should: [
+				self httpClient
+					beOneShot;
+					signalProgress: true;
+					ifFail: [ self fail ];
+					get: server localUrl / #small ]
+			raise: HTTPProgress ]
