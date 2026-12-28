@@ -1,6 +1,11 @@
 private - protocol
 getConnectionAndExecute
-	self canReuseConnection
+	| canReuseConnection |
+	canReuseConnection := self canReuseConnection.
+	"Until its response was read, my connection cannot serve another request:
+	that one would get the answer to a request that was given up"
+	lastUsed := nil.
+	canReuseConnection
 		ifTrue: [
 			[ ^ self executeRequestResponse; cleanupConnection ]
 				on: Error
