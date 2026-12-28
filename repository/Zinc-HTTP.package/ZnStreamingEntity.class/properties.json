@@ -6,7 +6,8 @@
 	"pools" : [ ],
 	"classvars" : [ ],
 	"instvars" : [
-		"stream"
+		"stream",
+		"transferStream"
 	],
 	"name" : "ZnStreamingEntity",
 	"type" : "normal"
