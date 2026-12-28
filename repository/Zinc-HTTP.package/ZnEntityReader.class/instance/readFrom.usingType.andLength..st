@@ -1,6 +1,9 @@
 private
 readFrom: readStream usingType: contentType andLength: length
-	| entityClass selector |
+	| entityClass selector source |
+	source := (self isChunked and: [ self isGzipped ])
+		ifTrue: [ ZnGZipReadStream newFrom: readStream ]
+		ifFalse: [ readStream ].
 	entityClass := self isStreaming
 		ifTrue: [ ZnStreamingEntity ]
 		ifFalse: [ ZnEntity ].
@@ -8,6 +11,6 @@ readFrom: readStream usingType: contentType andLength: length
 		ifTrue: [ #readBinaryFrom:usingType:andLength: ]
 		ifFalse: [ #readFrom:usingType:andLength: ].
 	^ entityClass perform: selector
-		with: readStream
+		with: source
 		with: contentType
 		with: length
