@@ -1,16 +1,18 @@
-testing - external
+testing
 testGetSmallHTMLTwice
-	| client |
-	(client := self httpClient)
-		url: self smallHtmlUrl;
-		get.
-	self assert: client isSuccess.
-	self assert: client response contentType equals: ZnMimeType textHtml.
-	self assert: (client contents includesSubstring: 'Small').
-	client
-		url: self smallHtmlUrl pathPrintString;
-		get.
-	self assert: client isSuccess.
-	self assert: client response contentType equals: ZnMimeType textHtml.
-	self assert: (client contents includesSubstring: 'Small').
-	client close
+	self withServerDo: [ :server |
+		| client url |
+		url := server localUrl / #small.
+		(client := self httpClient)
+			url: url;
+			get.
+		self assert: client isSuccess.
+		self assert: client response contentType equals: ZnMimeType textHtml.
+		self assert: (client contents includesSubstring: 'Small').
+		client
+			url: url pathPrintString;
+			get.
+		self assert: client isSuccess.
+		self assert: client response contentType equals: ZnMimeType textHtml.
+		self assert: (client contents includesSubstring: 'Small').
+		client close ]
