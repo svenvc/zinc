@@ -6,6 +6,6 @@ position: anInteger
 	(anInteger between: bufferStart and: bufferEnd)
 		ifTrue: [ position := anInteger - bufferStart + 1 ]
 		ifFalse: [
-			"We reset the buffer and update the position in the underlying stream"
-			self discardBuffer.
-			stream position: anInteger ]
+			"We update the position in the underlying stream and, unless that failed, reset the buffer"
+			stream position: anInteger.
+			self discardBuffer ]
