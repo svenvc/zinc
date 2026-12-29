@@ -1,3 +1,3 @@
 initialize-release
 readEntityFrom: stream
-	self entity: (self entityReaderOn: stream) readEntity
+	self readEntityWith: (self entityReaderOn: stream)

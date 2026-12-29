@@ -11,7 +11,7 @@ testStatusCode
 				addPathSegment: code asString;
 				get.
 			self assert: client response code equals: code.
-			"Content is ignored for some codes, see ZnResponse>>#readEntityFrom:"
+			"Content is ignored for some codes, see ZnResponse>>#readEntityWith:"
 			client contents ifNotNil: [
 				self assert: (client contents includesSubstring: reason) ] ].
 		client close ]
