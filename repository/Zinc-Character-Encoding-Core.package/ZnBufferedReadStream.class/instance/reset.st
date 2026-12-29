@@ -1,4 +1,3 @@
 initialization
 reset
-	stream reset.
-	self discardBuffer
+	self position: 0
