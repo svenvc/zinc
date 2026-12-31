@@ -4,6 +4,7 @@ testClientLogging
 	| client count |
 	ZnServer withOSAssignedPortDo: [ :server |
 		server logLevel: 0.
+		logEventCollection removeAll.
 		(client := ZnClient new)
 			clientId: #C1;
 			beOneShot.
