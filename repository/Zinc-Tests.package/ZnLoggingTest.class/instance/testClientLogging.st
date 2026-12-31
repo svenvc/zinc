@@ -2,11 +2,13 @@ tests
 testClientLogging
 
 	| client count |
-	(client := ZnClient new)
-		clientId: #C1;
-		beOneShot.
-	client get: self smallHtmlUrl.
-	client close.
+	ZnServer withOSAssignedPortDo: [ :server |
+		server logLevel: 0.
+		(client := ZnClient new)
+			clientId: #C1;
+			beOneShot.
+		client get: server localUrl / #small.
+		client close ].
 	count := ZnLogEvent announcer numberOfSubscriptions.
 	ZnLogEvent announcer unsubscribe: self.
 	self

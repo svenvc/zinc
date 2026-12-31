@@ -1,7 +1,10 @@
 *Zinc-Tests
 testRetrieveContents
-	| numbers |
-	numbers := 'http://zn.stfx.eu/zn/numbers.txt' asZnUrl retrieveContents.
-	numbers := numbers lines collect: [ :each | each asInteger ].
-	self assert: (numbers allSatisfy: [ :each | each isInteger ]).
-	self should: [ 'http://zn.stfx.eu/zn/numbers-wrong.txt' asZnUrl retrieveContents ] raise: Error
+	ZnServer withOSAssignedPortDo: [ :server |
+		| numbers |
+		server delegate map: 'numbers.txt' to: [ :request |
+			ZnResponse ok: (ZnEntity text: (String streamContents: [ :out | 1 to: 10 do: [ :i | out print: i; lf ] ])) ].
+		numbers := (server localUrl / 'numbers.txt') retrieveContents.
+		numbers := numbers lines collect: [ :each | each asInteger ].
+		self assert: (numbers allSatisfy: [ :each | each isInteger ]).
+		self should: [ (server localUrl / 'numbers-wrong.txt') retrieveContents ] raise: Error ]
