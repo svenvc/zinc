@@ -4,5 +4,5 @@ upToEnd
 
 	^ self collectionSpecies streamContents: [ :out |
 		[ self atEnd ] whileFalse: [
-			out next: limit putAll: chunk.
+			out next: limit - position putAll: chunk startingAt: position + 1.
 			position := limit ] ]
