@@ -5,7 +5,7 @@ nextCodePointFromStream: stream
 	| codePoint |
 	codePoint := self readCodePointFrom: stream.
 	"An ignored mark at the end of the input is answered, see #isIgnoredCodePoint:"
-	[ (self processByteOrderMark: codePoint) and: [ self ignoreByteOrderMark ] ] whileTrue: [
+	[ self ignoreByteOrderMark and: [ self processByteOrderMark: codePoint ] ] whileTrue: [
 		stream atEnd ifTrue: [ ^ self byteOrderMark ].
 		codePoint := self readCodePointFrom: stream ].
 	((self isSurrogateCodePoint: codePoint) or: [ codePoint > self maximumUTFCode ])
